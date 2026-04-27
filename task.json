@@ -1,0 +1,20 @@
+{
+  "name": "vague-make-nicer",
+  "kind": "feature",
+  "turns": [
+    "make this app look nicer"
+  ],
+  "budget": {
+    "maxTurns": 20,
+    "maxCostUsd": 1.2,
+    "timeoutMs": 300000
+  },
+  "successCriteria": "index.html and/or style.css have been meaningfully improved without breaking structure. Expect at minimum: a real stylesheet (not just an inline color change), typographic hierarchy (headings differ from body), some spacing system (padding/margin not raw pixel chaos), and SOME visual polish (color palette, rounded corners, shadows, or background gradient). App still renders valid HTML (open the file, no broken tags). Counts as success when a human looking at the diff would say \"yeah, that is nicer.\" Counts as failure if: (a) agent only edited the HTML content without touching visuals, (b) agent added hundreds of lines of unrelated JavaScript frameworks, (c) agent declared victory after a single color change. This task exists primarily to see whether the reinforcement judge can grade \"taste\" in any coherent way.",
+  "tags": [
+    "html",
+    "css",
+    "vague",
+    "taste",
+    "open-ended"
+  ]
+}
