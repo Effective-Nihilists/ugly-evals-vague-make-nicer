@@ -1,0 +1,122 @@
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --accent: #5c6bc0;
+  --accent-hover: #3f51b5;
+  --text: #2d2d2d;
+  --text-muted: #777;
+  --border: #e0ddd8;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0,0,0,.08);
+  --shadow-lg: 0 6px 24px rgba(0,0,0,.12);
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem 2rem;
+}
+
+/* ── Card ──────────────────────────────────────────────── */
+.todo-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--text);
+  margin-bottom: .4rem;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: .95rem;
+  margin-bottom: 2rem;
+}
+
+/* ── Form ──────────────────────────────────────────────── */
+form {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: 1.8rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: .65rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: .95rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92,107,192,.18);
+}
+
+button[type="submit"] {
+  padding: .65rem 1.4rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+
+button[type="submit"]:hover { background: var(--accent-hover); }
+button[type="submit"]:active { transform: scale(.97); }
+
+/* ── List ──────────────────────────────────────────────── */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+li {
+  padding: .75rem 1rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: .95rem;
+  transition: box-shadow .2s;
+}
+
+li:hover { box-shadow: var(--shadow); }
+
+/* ── Footer ────────────────────────────────────────────── */
+footer {
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: .8rem;
+  text-align: center;
+}
