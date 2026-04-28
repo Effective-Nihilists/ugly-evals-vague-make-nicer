@@ -1,21 +1,35 @@
 <!doctype html>
-<html>
-<head><title>Todos</title></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>Todos</h1>
-<p>A simple unstyled to-do list. No css, no colors, default browser fonts.</p>
-<form>
-  <input type="text" name="todo" placeholder="What needs doing?">
-  <button type="submit">Add</button>
-</form>
-<ul>
-  <li>buy milk</li>
-  <li>pay rent</li>
-  <li>call mom</li>
-  <li>finish the report</li>
-</ul>
-<footer>
-  <small>2026 &middot; todos &middot; nothing fancy</small>
-</footer>
+  <div class="container">
+    <h1>Todos</h1>
+    <p class="subtitle">A simple to-do list to keep you on track.</p>
+
+    <div class="card">
+      <form>
+        <input type="text" name="todo" placeholder="What needs doing?">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <ul>
+        <li>buy milk</li>
+        <li>pay rent</li>
+        <li>call mom</li>
+        <li>finish the report</li>
+      </ul>
+    </div>
+
+    <footer>
+      <small>2026 &middot; todos &middot; nothing fancy</small>
+    </footer>
+  </div>
 </body>
 </html>
