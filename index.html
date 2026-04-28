@@ -1,21 +1,199 @@
 <!doctype html>
-<html>
-<head><title>Todos</title></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todos</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:            #EDE8E1;
+      --card:          #FAF7F4;
+      --text-primary:  #1C1917;
+      --text-secondary:#78716C;
+      --accent:        #B45309;
+      --accent-hover:  #92400E;
+      --border:        #DDD6CE;
+      --dot:           rgba(180,83,9,0.55);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      /* warm serif — maps to New York on macOS, Georgia everywhere else */
+      font-family: ui-serif, Georgia, 'Times New Roman', serif;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+    }
+
+    /* faint paper grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 300px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── layout wrapper ───────────────────────────── */
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* ── header ───────────────────────────────────── */
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── card ─────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 6px 24px rgba(0,0,0,0.07),
+        0 24px 64px rgba(0,0,0,0.05);
+    }
+
+    /* ── form ─────────────────────────────────────── */
+    form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.625rem 0.875rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]::placeholder { color: #B8AFA7; }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180,83,9,0.12);
+    }
+
+    button[type="submit"] {
+      padding: 0.625rem 1.125rem;
+      background: var(--accent);
+      color: #FFF8F0;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    button[type="submit"]:hover  { background: var(--accent-hover); }
+    button[type="submit"]:active { transform: scale(0.96); }
+
+    /* ── list ─────────────────────────────────────── */
+    ul { list-style: none; }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      line-height: 1.4;
+      animation: rise 0.35s ease both;
+    }
+
+    li:last-child { border-bottom: none; }
+
+    li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dot);
+      flex-shrink: 0;
+    }
+
+    li:nth-child(1) { animation-delay: 0.06s; }
+    li:nth-child(2) { animation-delay: 0.12s; }
+    li:nth-child(3) { animation-delay: 0.18s; }
+    li:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0);   }
+    }
+
+    /* ── footer ───────────────────────────────────── */
+    footer {
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+
+    footer small {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+    }
+  </style>
+</head>
 <body>
-<h1>Todos</h1>
-<p>A simple unstyled to-do list. No css, no colors, default browser fonts.</p>
-<form>
-  <input type="text" name="todo" placeholder="What needs doing?">
-  <button type="submit">Add</button>
-</form>
-<ul>
-  <li>buy milk</li>
-  <li>pay rent</li>
-  <li>call mom</li>
-  <li>finish the report</li>
-</ul>
-<footer>
-  <small>2026 &middot; todos &middot; nothing fancy</small>
-</footer>
+<div class="wrap">
+  <h1>Todos</h1>
+  <p>A simple unstyled to-do list. No css, no colors, default browser fonts.</p>
+  <div class="card">
+    <form>
+      <input type="text" name="todo" placeholder="What needs doing?">
+      <button type="submit">Add</button>
+    </form>
+    <ul>
+      <li>buy milk</li>
+      <li>pay rent</li>
+      <li>call mom</li>
+      <li>finish the report</li>
+    </ul>
+  </div>
+  <footer>
+    <small>2026 &middot; todos &middot; nothing fancy</small>
+  </footer>
+</div>
 </body>
 </html>
