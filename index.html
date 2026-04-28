@@ -1,21 +1,36 @@
 <!doctype html>
-<html>
-<head><title>Todos</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
 <body>
-<h1>Todos</h1>
-<p>A simple unstyled to-do list. No css, no colors, default browser fonts.</p>
-<form>
-  <input type="text" name="todo" placeholder="What needs doing?">
-  <button type="submit">Add</button>
-</form>
-<ul>
-  <li>buy milk</li>
-  <li>pay rent</li>
-  <li>call mom</li>
-  <li>finish the report</li>
-</ul>
-<footer>
-  <small>2026 &middot; todos &middot; nothing fancy</small>
-</footer>
+<div class="container">
+  <header>
+    <h1>Todos</h1>
+    <p class="subtitle">A simple, beautiful to-do list.</p>
+  </header>
+
+  <form>
+    <input type="text" name="todo" placeholder="What needs doing?" autocomplete="off">
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    <li><span class="check"></span>buy milk</li>
+    <li><span class="check"></span>pay rent</li>
+    <li><span class="check"></span>call mom</li>
+    <li><span class="check"></span>finish the report</li>
+  </ul>
+
+  <footer>
+    <small>2026 &middot; Todos &middot; Nothing fancy</small>
+  </footer>
+</div>
 </body>
 </html>
